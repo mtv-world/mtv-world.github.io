@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="MTV-World: Towards High-Consistency Embodied World Model with Multi-View Trajectory Videos">
+  <meta name="keywords" content="MTV-World, Embodied World Model, Multi-View Trajectory Videos, Robotics, Visuomotor Prediction">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTV-World: Towards High-Consistency Embodied World Model with Multi-View Trajectory Videos</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+<section class="hero publication-header">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            Towards High-Consistency Embodied World Model with Multi-View Trajectory Videos
+          </h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Taiyi Su<sup>1</sup></span>
+            <span class="author-block">Jian Zhu<sup>1,&dagger;</sup></span>
+            <span class="author-block">Yaxuan Li<sup>3</sup></span>
+            <span class="author-block">Chong Ma<sup>2</sup></span>
+            <span class="author-block">Jianjun Zhang<sup>2</sup></span>
+            <span class="author-block">Zitai Huang<sup>2</sup></span>
+            <span class="author-block">Hanli Wang<sup>2</sup></span>
+            <span class="author-block">Yi Xu<sup>1</sup></span>
+          </div>
+
+          <div class="publication-affiliations">
+            <span class="affiliation-block"><sup>1</sup>Midea Group</span>
+            <span class="affiliation-block"><sup>2</sup>Tongji University</span>
+            <span class="affiliation-block"><sup>3</sup>East China Normal University</span>
+          </div>
+
+          <div class="publication-notes">
+            <span class="note-block"><sup>&dagger;</sup>Corresponding Author</span>
+          </div>
+
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="https://arxiv.org/pdf/2511.12882" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="./" class="button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-home"></i></span>
+                <span>Project</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser" id="demo-video">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <figure class="image">
+        <video controls autoplay muted loop playsinline>
+          <source src="./static/videos/demo-video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Embodied world models aim to predict and interact with the physical world through visual observations and actions. However, existing models struggle to accurately translate low-level actions (<em>e.g.</em>, joint positions) into precise robotic movements in predicted frames, leading to inconsistencies with real-world physical interactions. To address these limitations, we propose MTV-World, an embodied world model that introduces <strong>M</strong>ulti-view <strong>T</strong>rajectory-<strong>V</strong>ideo control for precise visuomotor prediction. Specifically, instead of directly using low-level actions for control, we employ trajectory videos obtained through camera intrinsic and extrinsic parameters and Cartesian-space transformations as control signals. However, projecting 3D raw actions onto 2D images inevitably causes a loss of spatial information, making a single view insufficient for accurate interaction modeling. To overcome this, we introduce a multi-view framework that compensates for spatial information loss and ensures high consistency with the physical world. MTV-World forecasts future frames based on multi-view trajectory videos as input and conditioned on an initial frame per view. Furthermore, to systematically evaluate both robotic motion precision and object interaction accuracy, we develop an auto-evaluation pipeline leveraging multimodal large models and referring video object segmentation models. To measure spatial consistency, we formulate it as an object location matching problem and adopt the Jaccard Index as the evaluation metric. Extensive experiments demonstrate that MTV-World achieves precise control execution and accurate physical interaction modeling in complex dual-arm scenarios.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section publication-body">
+  <div class="container is-max-desktop">
+    <div id="overview" class="project-section">
+      <h3 class="title is-4">MTV-World Overview</h3>
+      <div class="content has-text-justified">
+        <p>
+          Despite rapid progress in embodied intelligence, current embodied world models still face significant limitations. Most existing models struggle to accurately translate low-level actions (<em>e.g.</em>, joint positions) into precise robotic motions, resulting in unstable or unrealistic arm trajectories in predicted videos. Consequently, a second challenge naturally arises: when the predicted arm motion itself is imprecise, the model cannot reliably simulate object-arm interactions, leading to inconsistencies with real-world physical dynamics.
+        </p>
+        <p>
+          To address these challenges, we propose MTV-World, an embodied world model that introduces Multi-view Trajectory-Video control for accurate and physically grounded visuomotor prediction.
+        </p>
+      </div>
+      <div class="content has-text-centered">
+        <figure class="image project-figure overview-figure">
+          <img src="./static/images/fig1.png" alt="Overview of MTV-World">
+          <figcaption>
+            Overview of the proposed MTV-World, which utilizes multi-view trajectory videos as control inputs.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div id="method" class="project-section">
+      <h3 class="title is-4">Method</h3>
+      <div class="content has-text-justified">
+        <p>
+          The objective is to construct a world model capable of predicting and interacting with the physical world through visual observations and actions produced by a generalist robotic policy. As for a policy &pi;, it takes multi-view visual observations and a language instruction as inputs, and outputs a sequence of control actions.
+        </p>
+        <p>
+          To tackle the challenge of unrealistic arm trajectories in predicted videos, we introduce trajectory videos as explicit motion control signals. We first calibrate each camera to obtain its intrinsic parameters, including focal lengths and principal point, as well as its extrinsic parameters, represented by the camera-to-base rotation matrix and translation vector. We then transform the robot arm joint positions into their corresponding end-effector poses in Cartesian space.
+        </p>
+        <p>
+          Finally, we synthesize trajectory videos for dual-arm motions. For each frame, the 3D end-effector positions are projected onto 2D pixel coordinates. These projected points are drawn as fading trails of glowing points to demonstrate the continuity of motion. The frames are then composed into a single-view trajectory video, providing an intuitive visualization of the control policy. For the multi-view setting, this process is performed for each camera view, producing synchronized trajectory videos.
+        </p>
+        <p>
+          To explicitly model the interaction between the robot arm and manipulated objects, we introduce an object mask from the initial frame as a foreground prior. To automatically obtain these masks, we adopt a pipeline inspired by RVOS. Specifically, we first generate textual descriptions for each object by prompting a VLM in a visual question answering manner.
+        </p>
+      </div>
+      <div class="content has-text-centered">
+        <figure class="image project-figure">
+          <img src="./static/images/fig2.png" alt="MTV-World framework">
+          <figcaption>
+            Illustration of the MTV-World framework: trajectory and object representation, model architecture, and evaluation pipeline.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div id="dataset" class="project-section">
+      <h3 class="title is-4">Self-Collected Dataset</h3>
+      <div class="content has-text-justified">
+        <p>
+          The experiments are conducted on a self-collected dual-arm robotic manipulation dataset containing a total of 1,492 videos across 15 real-world tasks. Each video records a complete execution sequence of two robotic arms performing coordinated manipulation behaviors. The dataset includes both successful and failed trials, with an approximate success-to-failure ratio of 8:2. In failure cases, the gripper may miss the target object but still execute the full trajectory. Introducing these failure cases further tests the model's ability to accurately determine whether the interaction was successful.
+        </p>
+        <p>
+          Each task contains 97-101 videos to ensure balanced coverage. Each video includes at least two manipulable objects, excluding trays. The dataset encompasses a diverse range of object categories, such as colorful toy bricks of various sizes (blocks); plates, bowls, and cups (tableware); food items like bread, carrots, eggplants, and corn; as well as trays, which serve as collection targets or support surfaces. These tasks involve a wide range of motion primitives, including grasping, stacking, shaking, collecting, and spatial rearrangement, thereby providing a diverse benchmark for evaluating embodied manipulation models.
+        </p>
+        <p>
+          As shown in Table 1, the proposed MTV-World significantly outperforms all baselines across all metrics. By converting raw actions into multi-view trajectory control videos, our approach provides a more explicit and physically grounded representation of robot behaviors compared to standard projections or latent action encodings.
+        </p>
+      </div>
+      <div class="content has-text-centered">
+        <figure class="image project-table table-self-collected">
+          <img src="./static/images/table1.png" alt="Comparison with baseline methods on the Self-collected Dataset">
+          <figcaption>Comparison with baseline methods on the Self-collected Dataset.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div id="realsource" class="project-section">
+      <h3 class="title is-4">RealSource-World Dataset</h3>
+      <div class="content has-text-justified">
+        <p>
+          To validate the generalization capability of our approach, we further evaluated MTV-World on RealSource-World, a large-scale dataset that provides the requisite camera intrinsic and extrinsic parameters. We selected three distinct manipulation tasks (Magazines, Pen Holder, and TV Cabinet) containing a total of 600 videos, split into 75% for training and 25% for testing. Since RealSource-World is a single-view dataset, we selected the high camera view for both training and testing phases.
+        </p>
+        <p>
+          As reported in Table 2, MTV-World significantly outperforms the Ctrl-World and Fast-Token baselines on this benchmark. The substantial improvements confirm that our trajectory-video control mechanism maintains high consistency and accurate object-arm interactions.
+        </p>
+      </div>
+      <div class="content has-text-centered">
+        <figure class="image project-table table-realsource">
+          <img src="./static/images/table2.png" alt="Comparison with baseline methods on the RealSource-World Dataset">
+          <figcaption>Comparison with baseline methods on the RealSource-World Dataset.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link" href="https://arxiv.org/pdf/2511.12882" aria-label="Paper">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="./" aria-label="MTV-World homepage">
+        <i class="fas fa-home"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
